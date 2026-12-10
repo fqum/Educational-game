@@ -2,6 +2,7 @@
 
 #include "learn_by_game/input.hpp"
 
+#include <cctype>
 #include <iostream>
 
 namespace learn_by_game {
