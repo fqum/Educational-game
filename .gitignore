@@ -1,37 +1,10 @@
-# CMake build output
-/build/
-/cmake-build-*/
+# Program created by Makefile
+learn_by_game
 
-# Compiled objects and binaries
-*.o
-*.obj
-*.a
-*.lib
-*.so
-*.dylib
-*.dll
-*.exe
-*.out
-
-# Compiler and IDE files
-*.d
-*.gch
-*.pch
-*.pdb
-*.ilk
-.vscode/
-.idea/
-
-# Runtime data (may contain student information)
-data/
+# Runtime data files
 school_data.txt
-exercises.txt
-student_scores.txt
 teacher_exercises.txt
 
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
+# Editor and operating system files
+.vscode/
 .DS_Store
