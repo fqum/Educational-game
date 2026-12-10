@@ -5,6 +5,7 @@
 #include <iomanip>
 #include <sstream>
 #include <system_error>
+#include <utility>
 
 namespace learn_by_game {
 namespace {
