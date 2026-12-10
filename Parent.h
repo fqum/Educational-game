@@ -1,41 +1,31 @@
 #ifndef PARENT_H
 #define PARENT_H
-
+#include "DataStore.h"
 #include "Shared.h"
+#include <cctype>
+#include <iostream>
 
 class Parent {
 public:
-    void checkMyChild() {
-        std::string childName;
-        std::cout << "\n>> Enter your child's name to search: ";
-        std::cin >> childName;
-
-        std::ifstream f("school_data.txt");
-        if (!f.is_open()) {
-            std::cout << ">> [Error]: No school records found.\n";
-            return;
-        }
-        
-        std::string n;
-        int s;
+    void checkMyChild() const {
+        const std::string child = readLine("Enter your child's name: ");
+        const std::vector<DataStore::ScoreRecord> rows = DataStore::loadScores();
         bool found = false;
-
-        while (f >> n >> s) {
-            if (n == childName) {
-                std::cout << "\n----------------------------\n";
-                std::cout << "🎓 REPORT CARD FOUND\n";
-                std::cout << "Student: " << n << "\n";
-                std::cout << "Score:   " << s << "\n";
-                std::cout << "----------------------------\n";
+        std::cout << "\n--- Progress Report: " << child << " ---\n";
+        for (std::vector<DataStore::ScoreRecord>::const_iterator it = rows.begin(); it != rows.end(); ++it) {
+            if (sameName(it->name, child)) {
+                std::cout << "Saved score: " << it->score << "\n";
                 found = true;
             }
         }
-        f.close();
-
-        if (!found) {
-            std::cout << ">> [Info]: Student '" << childName << "' not found.\n";
-        }
+        if (!found) std::cout << "No saved results found for that name.\n";
+    }
+private:
+    static bool sameName(const std::string& a, const std::string& b) {
+        if (a.size() != b.size()) return false;
+        for (std::size_t i = 0; i < a.size(); ++i)
+            if (std::tolower(static_cast<unsigned char>(a[i])) != std::tolower(static_cast<unsigned char>(b[i]))) return false;
+        return true;
     }
 };
-
 #endif
