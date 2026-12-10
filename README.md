@@ -1,90 +1,96 @@
-# Learn By Game 
+# Learn By Game
 
-**Learn By Game** is a C++ educational console application designed to make learning fun and interactive for first-grade students.
+A beginner-friendly C++ console application that makes early learning interactive through short activities in letters, numbers, and basic arithmetic.
 
-The application provides simple educational exercises in English letters, numbers, and basic mathematics through randomly generated questions and interactive quizzes.
+> **Project status:** Educational prototype. The role menus are demonstrations, not secure authentication. Do not use this application to store real or sensitive information about children.
 
 ## Features
 
-###  Student Interface
-- Practice English letters through interactive questions.
-- Learn numbers from 0 to 9.
-- Solve basic addition and subtraction exercises.
-- Complete custom exercises created by teachers.
-- Earn 10 points for each correct answer.
-- Save student scores for future review.
+- **Student:** practice English letters, number words (0–9), addition, subtraction, and teacher-created exercises.
+- **Teacher:** create custom exercises and review saved score records.
+- **Parent:** look up score records by student name.
+- **Progress:** earn 10 points for each correct answer; the latest saved score is restored when the same student name is used again.
+- **Persistence:** teacher exercises and score records are stored locally in plain-text files.
 
-### Teacher Interface
-- Create custom educational exercises.
-- Define exercise subjects, questions, and correct answers.
-- View student score reports.
+## Requirements
 
-### Parent Interface
-- Search for a child by name.
-- View the child's saved score.
+- C++17-compatible compiler (GCC, Clang, or MSVC)
+- CMake 3.16 or newer
 
-## Educational Activities
+## Build and run
 
-| Subject | Description |
-|---|---|
-| Letters | Identify the next letter in the English alphabet. |
-| Numbers | Convert written number names into digits (0–9). |
-| Mathematics | Practice basic addition and subtraction. |
-| Custom Exercises | Solve questions created by teachers. |
-
-## 🛠️ Technologies Used
-
-- **Programming Language:** C++
-- **Core Concepts:** Object-Oriented Programming (OOP)
-- **Data Structures:** Classes, Structs, and Vectors
-- **File Handling:** Reading and writing student scores using text files.
-- **Randomization:** Generating random educational questions.
-- **Standard Libraries:** iostream, string, vector, fstream, cstdlib, and ctime.
-
-##  Project Structure
-
-```text
-Learn-By-Game/
-│
-├── main.cpp
-├── Shared.h
-├── Generators.h
-├── Student.h
-├── Teacher.h
-├── Parent.h
-├── README.md
-├── LICENSE
-└── .gitignore
-```
-
-## 🚀 Getting Started
-
-### Requirements
-- A C++ compiler (GCC or G++).
-- C++11 support or later.
-
-### Compile
+### Linux / macOS
 
 ```bash
-g++ -std=c++11 main.cpp -o learn-by-game
+cmake -S . -B build
+cmake --build build --parallel
+./build/learn-by-game
 ```
 
-### Run
+### Windows (PowerShell)
 
-**Linux / macOS:**
+```powershell
+cmake -S . -B build
+cmake --build build --config Release
+./build/Release/learn-by-game.exe
+```
+
+You can also compile directly with GCC:
+
 ```bash
+g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o learn-by-game
 ./learn-by-game
 ```
 
-**Windows:**
-```bash
-learn-by-game.exe
+## Project structure
+
+```text
+.
+├── .github/workflows/ci.yml
+├── docs/
+│   ├── PROJECT_OVERVIEW.md
+│   └── TESTING.md
+├── DataStore.h
+├── Generators.h
+├── Parent.h
+├── Shared.h
+├── Student.h
+├── Teacher.h
+├── main.cpp
+├── CMakeLists.txt
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+└── LICENSE
 ```
 
-## 💾 Data Storage
+## Data files
 
-Student scores are saved in a local text file named `school_data.txt`.
+The program creates these files in its **current working directory**:
 
-The application uses this file to allow teachers and parents to review saved student scores.
+- `school_data.txt` — saved student score records.
+- `exercises.txt` — teacher-created exercises.
 
-Note:
+Both are plain text and are not encrypted. Use fictional test data only. Back up or remove these files when appropriate; they are runtime data and should not be committed.
+
+## Limitations and roadmap
+
+This is a local console prototype. It does not provide real accounts, passwords, role authorization, cloud synchronization, encrypted storage, or verified parent-child relationships. A name is not a secure identity check. The current question bank is small and English-only.
+
+Potential community contributions:
+
+- Automated unit and integration tests.
+- Reviewed, age-appropriate question packs and additional languages.
+- Accessibility and usability improvements.
+- More robust data formats, validation, and backup/restore.
+- A graphical interface, if maintainers agree on the direction.
+
+See [Project Overview](docs/PROJECT_OVERVIEW.md), [Testing](docs/TESTING.md), and [Contributing](CONTRIBUTING.md).
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+This project is released under the [MIT License](LICENSE).
