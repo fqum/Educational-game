@@ -1,15 +1,16 @@
-name: C++ Build
+name: Build
+
 on:
   push:
     branches: [main, "community/**"]
   pull_request:
-  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - name: Build
-        run: cmake --build build --parallel
+        run: make
+      - name: Check the program starts and exits
+        run: printf "4\n" | ./learn_by_game
