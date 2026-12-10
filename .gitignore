@@ -1,68 +1,37 @@
-# Prerequisites
-*.d
+# CMake build output
+/build/
+/cmake-build-*/
 
-# Compiled Object files
-*.slo
-*.lo
+# Compiled objects and binaries
 *.o
 *.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
+*.a
+*.lib
 *.so
 *.dylib
 *.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
 *.exe
 *.out
-*.app
 
-# Build directories
-[Bb]uild/
-[Bb]uild-*/
-cmake-build-*/
+# Compiler and IDE files
+*.d
+*.gch
+*.pch
+*.pdb
+*.ilk
+.vscode/
+.idea/
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
+# Runtime data (may contain student information)
+data/
+school_data.txt
+exercises.txt
+student_scores.txt
+teacher_exercises.txt
 
 # Temporary files
 *.tmp
 *.log
 *.bak
 *.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
+.DS_Store
